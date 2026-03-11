@@ -68,7 +68,7 @@ The **Leader** key is set to `Space`.
 
 2. **Clone this repository:**
     ```bash
-    git clone [https://github.com/YOUR_USERNAME/my-neovim-setup.git](https://github.com/YOUR_USERNAME/my-neovim-setup.git) ~/.config/nvim
+    git clone https://github.com/pruks-dev/my-neovim-setup.git ~/.config/nvim
     ```
 
 3. **Launch Neovim:**
