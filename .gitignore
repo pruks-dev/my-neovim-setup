@@ -1,0 +1,12 @@
+# --- Neovim Runtime / Cache ---
+*.swp
+*.swo
+.netrwhist
+undo/
+/shada/
+
+# --- Plugin Manager (Lazy.nvim) ---
+/lazy-lock.json
+
+# --- LSP & Servers ---
+.lsp.log
