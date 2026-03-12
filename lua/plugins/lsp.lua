@@ -12,15 +12,15 @@ return {
       require("mason").setup()
       require("mason-lspconfig").setup({
         ensure_installed = { 
-            "lua_ls", "html", "ts_ls", "clangd", "pyright" 
+            "lua_ls", "html", "ts_ls", "clangd", "pyright"
         },
         automatic_installation = true,
       })
 
       local capabilities = vim.lsp.protocol.make_client_capabilities()
       capabilities = vim.tbl_deep_extend(
-        'force', 
-        capabilities, 
+        'force',
+        capabilities,
         require('cmp_nvim_lsp').default_capabilities()
       )
 
@@ -34,17 +34,17 @@ return {
           config.settings = {
             Lua = {
               diagnostics = {
-                globals = { "vim" }, -- <--- ทำให้มันรู้จักตัวแปร vim
+                globals = { "vim" },
               },
               workspace = {
-                checkThirdParty = false, -- ปิดการถามเรื่องสภาพแวดล้อมอื่นๆ
-                library = vim.api.nvim_get_runtime_file("", true), -- ให้มันรู้จัก API ของ Neovim ทั้งหมด
+                checkThirdParty = false,
+                library = vim.api.nvim_get_runtime_file("", true),
               },
               telemetry = { enable = false },
             },
           }
         end
-        
+
         vim.lsp.config(server, config)
         vim.lsp.enable(server)
       end

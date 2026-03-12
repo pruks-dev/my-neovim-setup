@@ -6,7 +6,7 @@ return {
       { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find files" },
       { "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Search text" },
       { "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Switch buffers" },
-      { "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "Help tags" }, 
+      { "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "Help tags" },
     }
   }
 }
