@@ -62,7 +62,20 @@ vim.opt.iskeyword:append("-") -- include - in words
 vim.opt.path:append("**") -- include subdirs in search
 vim.opt.selection = "inclusive" -- include last char in selection
 vim.opt.mouse = "a" -- enable mouse support
+
+vim.g.clipboard = {
+  name = 'OSC 52',
+  copy = {
+    ['+'] = require('vim.ui.clipboard.osc52').copy('+'),
+    ['*'] = require('vim.ui.clipboard.osc52').copy('*'),
+  },
+  paste = {
+    ['+'] = function() return vim.fn.split(vim.fn.getreg(""), "\\n") end,
+    ['*'] = function() return vim.fn.split(vim.fn.getreg("*"), "\\n") end,
+  },
+}
 vim.opt.clipboard:append("unnamedplus") -- use system clipboard
+
 vim.opt.modifiable = true -- allow buffer modifications
 vim.opt.encoding = "utf-8" -- set encoding
 
